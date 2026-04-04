@@ -37,7 +37,14 @@ Docker Compose で JupyterHub + PostgreSQL を起動するための最小セッ�
    mkdir -p data/jupyterhub data/postgres
    sudo chown -R 1000:100 data/jupyterhub
    ```
-4. (任意) 既存の `.env` や `jupyterhub_config.py` を編集して認証方式・ボリューム・ポートを調整する。
+4. Notebook ユーザー用ワークスペースと共有ディレクトリの権限を `jovyan` (通常 UID=1000) に揃える
+   ```bash
+   sudo chown -R 1000:1000 /home/ubuntu/jupyterhub_users
+   sudo mkdir -p /home/ubuntu/shared-data
+   sudo chown -R 1000:1000 /home/ubuntu/shared-data
+   ```
+   ※環境によって UID/GID が異なる場合は、コンテナ内で `id jovyan` を実行して取得した数値に置き換える。
+5. (任意) 既存の `.env` や `jupyterhub_config.py` を編集して認証方式・ボリューム・ポートを調整する。
 
 ## 起動と利用
 - ビルド + 起動
@@ -95,6 +102,9 @@ docker compose logs -f postgres
 
 # 生成された Notebook コンテナの一覧 (ホスト側)
 docker ps --filter label=com.docker.compose.project=$(basename "$PWD")
+
+# rootでjupyterhubコンテナにログイン
+docker exec -u root -it jupyterhub_app bash
 
 # rootでユーザーコンテナにログイン
 docker exec -u root -it jupyter-admin bash

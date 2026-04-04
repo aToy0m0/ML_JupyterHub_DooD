@@ -14,7 +14,8 @@ c.DockerSpawner.image = 'jupyter/minimal-notebook:latest'
 
 # ユーザーノートブックの永続化
 c.DockerSpawner.volumes = {
-    '/home/ubuntu/jupyterhub_users/{username}': '/home/jovyan/work'
+    '/home/ubuntu/jupyterhub_users/{username}': '/home/jovyan/work',
+    '/home/ubuntu/shared-data': '/home/jovyan/shared'
 }
 
 c.Spawner.default_url = '/lab'
