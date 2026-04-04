@@ -14,8 +14,8 @@ c.DockerSpawner.image = 'jupyter/minimal-notebook:latest'
 
 # ユーザーノートブックの永続化
 c.DockerSpawner.volumes = {
-    '/home/ubuntu/jupyterhub_users/{username}': '/home/jovyan/work',
-    '/home/ubuntu/shared-data': '/home/jovyan/shared'
+    '/home/ubuntu/03_yolo/JupyterHub_DOoD/data/users/{username}': '/home/jovyan/work',
+    '/home/ubuntu/03_yolo/JupyterHub_DOoD/data/shared': '/home/jovyan/shared'
 }
 
 c.Spawner.default_url = '/lab'
@@ -29,7 +29,7 @@ c.JupyterHub.hub_connect_ip = 'jupyterhub'
 c.DockerSpawner.use_internal_ip = True
 # network名は<プロジェクト名>_<論理名>
 # .env で COMPOSE_PROJECT_NAME を指定している
-c.DockerSpawner.network_name = 'yolo-compose_jupyterhub_net'
+c.DockerSpawner.network_name = 'jupyterhub-dood_jupyterhub_net'
 
 # タイムアウト延長
 c.Spawner.start_timeout = 180

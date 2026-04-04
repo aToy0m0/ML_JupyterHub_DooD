@@ -1,5 +1,5 @@
 # 0. ホストOS側で実行し、ユーザーコンテナにパッケージ追加
-# docker exec -u root -it jupyter-admin bash
+# docker exec -u root -it jupyter-<username> bash
 # apt-get update
 # apt-get install -y libgl1 libglib2.0-0
 

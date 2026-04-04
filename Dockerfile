@@ -12,8 +12,8 @@ RUN apt-get update && \
 
 # Add bundled JupyterHub config & templates
 RUN mkdir -p /srv/jupyterhub /srv/jupyterhub/templates /srv/jupyterhub_data
-COPY yolo-compose/jupyterhub_config.py /srv/jupyterhub/jupyterhub_config.py
-COPY yolo-compose/templates/ /srv/jupyterhub/templates/
+COPY jupyterhub_config.py /srv/jupyterhub/jupyterhub_config.py
+COPY templates/ /srv/jupyterhub/templates/
 RUN chown -R jovyan:users /srv/jupyterhub /srv/jupyterhub_data
 
 USER jovyan

@@ -18,8 +18,8 @@ services:
   jupyterhub:
     container_name: jupyterhub_app
     build:
-      context: ..
-      dockerfile: test_compose/Dockerfile
+      context: .
+      dockerfile: Dockerfile
     depends_on:
       - postgres
     environment:
